@@ -432,7 +432,7 @@ function renderDay(){
     const tk=getT(d.id+'-'+i,e.sets),done=tk.every(Boolean),nowIdx=tk.indexOf(false);
     h+='<article class="card'+(done?' done':'')+(i===next?' next':'')+'" style="--i:'+Math.min(i+1,8)+'" data-k="'+d.id+'-'+i+'">';
     h+='<div class="top"><h3 class="ex">'+esc(e.n)+'</h3><span class="chip">'+e.sets+' × '+esc(e.reps)+'</span></div>';
-    h+='<div class="meta"><span class="tag">'+esc(e.g)+'</span><span class="tag q">راحة '+esc(e.rest)+'</span>'+(e.alt?'<span class="tag q">البديل: '+esc(e.alt)+'</span>':'')+'</div>';
+    h+='<div class="meta"><span class="tag">'+esc(e.g)+'</span><span class="tag q">راحة '+esc(e.rest)+'</span>'+(e.alt?'<span class="tag q"><bdi>بديل</bdi> <bdi dir="ltr">'+esc(e.alt)+'</bdi></span>':'')+'</div>';
     h+='<p class="cue"><b>الأداء</b>'+esc(e.cue)+'</p>';
     h+='<p class="err"><b>الغلطة</b>'+esc(e.err)+'</p>';
     h+='<div class="sets">';
