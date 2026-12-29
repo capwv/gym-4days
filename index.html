@@ -23,8 +23,13 @@
 <meta name="twitter:title" content="٤ أيام فُل بودي — GYM LOG">
 <meta name="twitter:description" content="تلات أيام فُل بودي ويوم رابع للعضلات اللي بتتنسى. مجاميع وتكرارات وراحة لكل تمرين، وسجل بيفتكر اللي خلصته.">
 <meta name="twitter:image" content="https://capwv.github.io/gym-4days/og.jpg">
-<link rel="icon" href="icon.png" sizes="192x192">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="٤ أيام">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="icon" href="icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="hero.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,10 +110,17 @@ body{background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:150px
 .cue b{background:rgba(255,196,107,.15);color:var(--hot2)}
 .err b{background:rgba(226,98,42,.2);color:#ffb08a}
 .sets{margin-top:14px;display:flex;flex-direction:column;gap:9px}
-.set{display:flex;align-items:center;gap:12px;width:100%;background:var(--surf2);border:1.5px solid var(--line);border-radius:14px;padding:0 14px;min-height:62px;cursor:pointer;font-family:'Almarai';color:var(--ink);text-align:right;transition:transform .12s,border-color .2s,background .2s;touch-action:manipulation}
-.set:active{transform:scale(.985)}
-.set .sn{font-family:'Anton',sans-serif;font-size:18px;color:var(--hot2);min-width:34px;direction:ltr}
-.set .tgt{flex:1;min-width:0;font-size:16px;font-weight:700;color:#ded3c3}
+.set{display:flex;align-items:center;gap:10px;width:100%;background:var(--surf2);border:1.5px solid var(--line);border-radius:14px;padding:7px 10px;min-height:62px;cursor:pointer;font-family:'Almarai';color:var(--ink);text-align:right;transition:transform .12s,border-color .2s,background .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.set:active{transform:scale(.99)}
+.set .sn{font-family:'Anton',sans-serif;font-size:18px;color:var(--hot2);min-width:30px;direction:ltr}
+.set .tgt{flex:1;min-width:0;font-size:16px;font-weight:700;color:#ded3c3;line-height:1.25}
+.set .tgt .u{font-weight:400;font-size:15px;color:var(--mut)}
+.set .wt{flex:0 0 auto;width:58px;height:44px;border-radius:11px;background:#15120f;border:1.5px solid var(--line2);color:var(--ink);font-family:'Anton',sans-serif;font-size:17px;text-align:center;direction:ltr;padding:0 2px;appearance:none;-moz-appearance:textfield;transition:border-color .2s,background .2s}
+.set .wt::-webkit-outer-spin-button,.set .wt::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.set .wt::placeholder{color:#6b6055;font-family:'Almarai';font-weight:700;font-size:15px}
+.set .wt:focus{outline:none;border-color:var(--hot);background:#221d18;box-shadow:0 0 0 3px rgba(240,145,47,.12)}
+.set .tkb{flex:0 0 auto;background:none;border:0;padding:0;margin:0;width:42px;height:44px;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media (max-width:360px){.set .wt{width:50px}.set .tgt .u{display:none}}
 .set .tk{width:28px;height:28px;border-radius:50%;border:2px solid #4a423a;flex:0 0 auto;display:grid;place-items:center;transition:background .2s,border-color .2s,transform .2s}
 .set .tk svg{width:15px;height:15px;opacity:0;transform:scale(.4);transition:opacity .18s,transform .18s}
 .set.on{background:rgba(240,145,47,.11);border-color:var(--hot)}
@@ -171,6 +183,60 @@ body{background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:150px
 .spark{position:absolute;inset-inline-start:50%;top:50%;width:9px;height:9px;border-radius:50%;background:var(--hot);animation:spark 1s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes spark{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--dim)}
+[hidden]{display:none!important}
+.bigcard{background:linear-gradient(165deg,#241f1a,#171513);border:1px solid var(--line2);border-radius:var(--r);padding:18px;margin:16px 0 0;position:relative;overflow:hidden}
+.bigcard .k{font-size:16px;color:var(--mut);font-weight:700}
+.bigrow{display:flex;align-items:baseline;gap:8px;margin-top:2px;flex-wrap:wrap}
+.big{font-family:'Anton',sans-serif;font-size:48px;line-height:1.1;direction:ltr;color:var(--ink);letter-spacing:-1px;display:inline-block}
+.unit{font-size:16px;color:var(--mut);font-weight:700}
+.dl{font-size:16px;font-weight:800;line-height:1.4}
+.dl.up{color:var(--hot2)}
+.dl.down{color:#e2622a}
+.dl.flat{color:var(--mut)}
+.dl.none{color:var(--dim);font-weight:400;font-size:15px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tile{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:13px 14px;min-width:0}
+.tile .k{font-size:15px;color:var(--mut);font-weight:700}
+.tile .v{font-family:'Anton',sans-serif;font-size:26px;direction:ltr;line-height:1.15;margin-top:2px}
+.tile .dl{display:block;font-size:15px;margin-top:2px}
+.heatcard{margin-top:14px}
+.heathead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.heathead h3{font-size:19px;font-weight:800}
+.heathead span{font-size:15px;color:var(--dim)}
+.heatwrap{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:2px 0 6px;margin-top:12px}
+.heat{display:flex;gap:4px;direction:ltr;width:max-content}
+.hcol{display:flex;flex-direction:column;gap:4px}
+.hcell{width:13px;height:13px;border-radius:3px;background:#241f1b}
+.hcell.lv1{background:rgba(240,145,47,.38)}
+.hcell.lv2{background:linear-gradient(160deg,var(--hot),var(--hot2))}
+.hcell.off{background:transparent}
+.hcell.today{box-shadow:0 0 0 1.5px rgba(255,196,107,.55)}
+.hlegend{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--dim);flex-wrap:wrap}
+.hlegend .hcell{width:11px;height:11px}
+.hnums{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.hnum{flex:1 1 88px;min-width:0;background:var(--surf2);border:1px solid var(--line);border-radius:14px;padding:9px 11px}
+.hnum b{display:block;font-family:'Anton',sans-serif;font-size:22px;direction:ltr;color:var(--hot2);line-height:1.2}
+.hnum span{font-size:15px;color:var(--mut);line-height:1.3;display:block}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.lrow:last-child{border-bottom:none}
+.lrow .ln{font-size:16px;font-weight:700;direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .lb{font-family:'Anton',sans-serif;font-size:18px;direction:ltr;text-align:left;color:var(--ink)}
+.lrow .lb small{font-size:14px;color:var(--mut);margin-inline-start:2px}
+.lrow .spk{width:64px;height:22px;display:block}
+.lrow .dl{text-align:left;font-size:15px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:3px 10px;align-items:center;margin-top:12px}
+.mrow .m{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .mv{font-family:'Anton',sans-serif;font-size:16px;direction:ltr;color:var(--mut);text-align:left}
+.mrow .mb{grid-column:1/-1;height:8px;border-radius:99px;background:#241f1b;position:relative;overflow:hidden}
+.mrow .mb i{position:absolute;inset-inline-start:0;top:0;bottom:0;background:rgba(240,145,47,.26);border-radius:99px}
+.mrow .mb b{position:absolute;inset-inline-start:0;top:0;bottom:0;background:linear-gradient(90deg,var(--deep),var(--hot2));border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.empty{background:var(--surf);border:1px dashed var(--line2);border-radius:var(--r);padding:18px;margin-top:14px;color:var(--mut);font-size:16px;line-height:1.65}
+.inst{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.inst p{font-size:16px;color:var(--mut);line-height:1.65;margin-top:6px}
+.inst .ios{font-size:16px;color:var(--mut);line-height:1.6;margin-top:10px;border-top:1px solid rgba(255,255,255,.06);padding-top:10px}
+.inst .ios b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -212,134 +278,135 @@ const WARM = [
 
 const DAYS = [
 {
-  id:'d1', code:'D1', en:'FULL BODY', ar:'يوم ١ — الرجل', tag:'رجل ← دفع ← سحب ← كور',
-  main:'Back Squat',
+  id:'d1', code:'D1', en:'FULL BODY', ar:'يوم ١ — الرجل', tag:'رجل ← دفع ← سحب ← سمانة',
+  main:'Leg Extension',
   ex:[
-    {n:'Back Squat', g:'رجل • كوادز', sets:3, reps:'5~8', rest:'3 د', rs:180, alt:'Hack Squat / Leg Press',
-     cue:'انزل لحد ما فخدك يبقى موازي للأرض أو أقل شوية، وخلّي ركبك في اتجاه صوابع رجلك.',
-     err:'ركبك بتنزل لجوه وبتلف — افتح ركبك لبره من أول الحركة.'},
-    {n:'Seated Leg Curl', g:'رجل • هامسترينج', sets:3, reps:'8~12', rest:'90 ث', rs:90, alt:'Lying Leg Curl',
+    {n:'Seated Leg Extension', g:'رجل • كوادز', mg:'الكوادز', k:1, sets:3, reps:'12~15', rest:'60 ث', rs:60, alt:'Leg Press / Hack Squat',
+     cue:'اقعد وثبّت ضهرك في الكرسي وامسك الدراعين، واطلع برجلك لحد ما تقرب من الفرد الكامل من غير ما تقفل الركبة بعنف، وانزل بطيء.',
+     err:'تنطر الوزن بالزخم وتسيب الرجعة تنزل بسرعة — الشغل كله بيروح في المرجحة.'},
+    {n:'Seated Leg Curl', g:'رجل • هامسترينج', mg:'الهامسترينج', sets:3, reps:'8~12', rest:'90 ث', rs:90, alt:'Lying Leg Curl',
      cue:'ثبّت حوضك على الكرسي ولف بالساق بس، ونزّل بالبطء في الرجوع.',
      err:'ترفع حوضك من الكرسي عشان تلف وزن أكبر — كده الشغل راح على ضهرك.'},
-    {n:'Barbell Bench Press', g:'دفع • صدر', sets:3, reps:'6~10', rest:'2.5 د', rs:150, alt:'DB Bench / Chest Press Machine',
+    {n:'Barbell Bench Press', g:'دفع • صدر', mg:'الصدر', k:1, sets:3, reps:'6~10', rest:'2.5 د', rs:150, alt:'DB Bench / Chest Press Machine',
      cue:'ضم لوح كتفك لتحت وثبّت رجلك في الأرض، والبار ينزل على وسط صدرك.',
      err:'تفتح كوعك ٩٠ درجة على الجنب — ده بيزق كتفك. خلّي الكوع قريب من جسمك.'},
-    {n:'Chest-Supported Row', g:'سحب • ضهر', sets:3, reps:'8~12', rest:'2 د', rs:120, alt:'Cable Row / T-Bar Row',
+    {n:'Chest-Supported Row', g:'سحب • ضهر', mg:'الضهر', sets:3, reps:'8~12', rest:'2 د', rs:120, alt:'Cable Row / T-Bar Row',
      cue:'اسحب بالكوع ناحية حوضك، وضم لوح كتفك في الآخر واثبت ثانية.',
      err:'تستخدم زخم جسمك وترجع لورا مع كل عدة بدل ما تسحب بالعضلة.'},
-    {n:'DB Lateral Raise', g:'كتف • جانبي', sets:3, reps:'12~15', rest:'60 ث', rs:60, alt:'Cable Lateral Raise',
+    {n:'DB Lateral Raise', g:'كتف • جانبي', mg:'الكتف الجانبي', sets:3, reps:'12~15', rest:'60 ث', rs:60, alt:'Cable Lateral Raise',
      cue:'ارفع لحد مستوى كتفك بس، والكوع أعلى شوية من رسغك.',
      err:'تتمرجل بجسمك وترفع أعلى من الكتف — كده الترابيس هي اللي شغالة.'},
-    {n:'Hanging Knee Raise', g:'كور', sets:3, reps:'12~15', rest:'60 ث', rs:60, alt:'Cable Crunch / Lying Leg Raise',
-     cue:'اطلع بركبك لفوق، وفي الآخر لف حوضك ناحية صدرك — دي اللي بتخلي البطن تشتغل.',
-     err:'تتمايل بجسمك زي المرجيحة وتعتمد على الزخم بدل البطن.'}
+    {n:'Single-Leg Standing Calf Raise', g:'سمانة', mg:'السمانة', sets:3, reps:'12~15 لكل رجل', rest:'45 ث', rs:45, alt:'Standing Calf Raise على جهاز أو سميث',
+     cue:'قف على قرص أو درجة، وانزل بكعبك لأقصى استطالة واثبت ثانية، بعدين اطلع على أطراف صوابعك واثبت ثانية. وزن الجسم أو دمبل في إيد واحدة كفاية.',
+     err:'تنطّ بسرعة بمدى قصير — الوقفة تحت وفوق هي نص التمرين.'}
   ]
 },
 {
-  id:'d2', code:'D2', en:'FULL BODY', ar:'يوم ٢ — الضغط', tag:'ضغط ← هينج ← سحب ← رجل مساعدة',
+  id:'d2', code:'D2', en:'FULL BODY', ar:'يوم ٢ — الضغط', tag:'ضغط ← هينج ← سحب ← سكوات',
   main:'Overhead Press',
   ex:[
-    {n:'Overhead Press', g:'دفع • كتف أمامي', sets:3, reps:'6~10', rest:'2.5 د', rs:150, alt:'Seated DB Press / Machine Shoulder Press',
+    {n:'Overhead Press', g:'دفع • كتف أمامي', mg:'الكتف الأمامي', k:1, sets:3, reps:'6~10', rest:'2.5 د', rs:150, alt:'Seated DB Press / Machine Shoulder Press',
      cue:'اشد بطنك، وخلّي البار طالع في خط واحد فوق وسط راسك.',
      err:'تميل لورا وتتمدّى في ضهرك عشان تطلع الوزن — ده مش كتف، ده ضهر.'},
-    {n:'Romanian Deadlift', g:'هينج • هامسترينج', sets:3, reps:'6~10', rest:'2.5 د', rs:150, alt:'SLDL / Back Extension',
+    {n:'Romanian Deadlift', g:'هينج • هامسترينج', mg:'الهامسترينج', k:1, sets:3, reps:'6~10', rest:'2.5 د', rs:150, alt:'SLDL / Back Extension',
      cue:'الحركة من الورك: دفّي حوضك لورا، والبار ماشي قريب من رجلك.',
      err:'تتني ضهرك وتنزل بالبار بعيد عن جسمك — الوزن يبقى على فقراتك مش على الهامسترينج.'},
-    {n:'T-Bar Row', g:'سحب • ضهر', sets:3, reps:'8~12', rest:'2 د', rs:120, alt:'Barbell Row / Cable Row',
+    {n:'T-Bar Row', g:'سحب • ضهر', mg:'الضهر', k:1, sets:3, reps:'8~12', rest:'2 د', rs:120, alt:'Barbell Row / Cable Row',
      cue:'اسحب ناحية بطنك وضم لوح كتفك في الآخر، وجسمك ثابت.',
      err:'ترفع جسمك لفوق مع الوزن — الجسم ثابت والسحب بالضهر.'},
-    {n:'Incline DB Press', g:'دفع • صدر أعلى', sets:3, reps:'8~12', rest:'2 د', rs:120, alt:'Incline Machine Press',
+    {n:'Incline DB Press', g:'دفع • صدر أعلى', mg:'الصدر', sets:3, reps:'8~12', rest:'2 د', rs:120, alt:'Incline Machine Press',
      cue:'زاوية ٣٠ درجة تقريبًا، والدمبل ينزل لحد ما تحس شد في أعلى صدرك.',
      err:'تفتح كوعك لبره ٩٠ درجة وتنزل زيادة عن اللازم، فكتفك الأمامي هو اللي بياخد الشغل.'},
-    {n:'Leg Press', g:'رجل • كوادز', sets:3, reps:'10~12', rest:'2 د', rs:120, alt:'Hack Squat / Smith Squat',
-     cue:'انزل لحد ما ركبك تبقى ٩٠ درجة تقريبًا، وحوضك ملزوق في الكرسي.',
-     err:'تنزل لآخر المدى فحوضك يلتف لفوق وتضغط على ضهرك.'},
-    {n:'Cable Triceps Pushdown', g:'دراع • ترايسبس', sets:3, reps:'10~12', rest:'60 ث', rs:60, alt:'Rope Pushdown / Dips',
+    {n:'Back Squat', g:'رجل • كوادز', mg:'الكوادز', k:1, sets:3, reps:'6~10', rest:'2.5 د', rs:150, alt:'Hack Squat / Leg Press',
+     cue:'البار على ظهرك، اشد بطنك، وانزل لحد ما فخدك يبقى موازي للأرض، وركبك في اتجاه صوابع رجلك.',
+     err:'ركبك بتنزل لجوه وضهرك بيتقوس — افتح ركبك في اتجاه صوابعك وشد بطنك من أول الحركة.'},
+    {n:'Cable Triceps Pushdown', g:'دراع • ترايسبس', mg:'الترايسبس', sets:3, reps:'10~12', rest:'60 ث', rs:60, alt:'Rope Pushdown / Dips',
      cue:'الكوع ثابت جنب جسمك، والحركة من الكوع بس، وفرد كامل في الآخر.',
      err:'تتمرجح بكورك وتحرك كتفك — التمرين ده للكوع بس.'}
   ]
 },
 {
-  id:'d3', code:'D3', en:'FULL BODY', ar:'يوم ٣ — السحب', tag:'سحب ← سكوات ← دفع ← كاري',
+  id:'d3', code:'D3', en:'FULL BODY', ar:'يوم ٣ — السحب', tag:'سحب ← سكوات ← دفع ← كتف خلفي',
   main:'Pull-Up',
   ex:[
-    {n:'Pull-Up / Lat Pulldown', g:'سحب • لاتس', sets:3, reps:'5~10', rest:'2.5 د', rs:150, alt:'Assisted Pull-Up / Lat Pulldown',
+    {n:'Pull-Up / Lat Pulldown', g:'سحب • لاتس', mg:'الضهر', k:1, sets:3, reps:'5~10', rest:'2.5 د', rs:150, alt:'Assisted Pull-Up / Lat Pulldown',
      cue:'ابدا الحركة بضم لوح كتفك لتحت قبل ما تثني كوعك، واسحب لحد ما دقنك تقرب من البار.',
      err:'تتأرجح وتستخدم زخم — لو مش قادر، استخدم مساعدة أحسن من المرجحة.'},
-    {n:'Hack Squat / Front Squat', g:'رجل • كوادز', sets:3, reps:'6~10', rest:'2.5 د', rs:150, alt:'Leg Press / Smith Squat',
-     cue:'ضهرك ملزوق في المسند، وانزل لحد ما فخدك يوازي المسند تقريبًا.',
-     err:'ترفع كعبك أو تسيب ضهرك من المسند عشان تنزل أكتر.'},
-    {n:'Incline Press (Bar / Machine)', g:'دفع • صدر أعلى', sets:3, reps:'8~12', rest:'2 د', rs:120, alt:'Incline DB Press',
+    {n:'Back Squat', g:'رجل • كوادز', mg:'الكوادز', k:1, sets:3, reps:'8~12', rest:'2.5 د', rs:150, alt:'Hack Squat / Leg Press',
+     cue:'نفس السكوات: البار على ظهرك، اشد بطنك، وانزل لحد ما فخدك يبقى موازي للأرض، وركبك في اتجاه صوابع رجلك.',
+     err:'ركبك بتنزل لجوه وضهرك بيتقوس — افتح ركبك في اتجاه صوابعك وشد بطنك من أول الحركة.'},
+    {n:'Incline Press (Bar / Machine)', g:'دفع • صدر أعلى', mg:'الصدر', sets:3, reps:'8~12', rest:'2 د', rs:120, alt:'Incline DB Press',
      cue:'مدى كامل: نزول لحد أعلى الصدر وطلوع من غير ما تقفل الكوع بعنف.',
      err:'تقصّر المدى عشان تحمل وزن أكبر — نص التمرين بيروح.'},
-    {n:'Lying Leg Curl', g:'رجل • هامسترينج', sets:3, reps:'10~12', rest:'90 ث', rs:90, alt:'Seated Leg Curl',
+    {n:'Lying Leg Curl', g:'رجل • هامسترينج', mg:'الهامسترينج', sets:3, reps:'10~12', rest:'90 ث', rs:90, alt:'Seated Leg Curl',
      cue:'لف بالساق بس، وحوضك ملزوق في البنش طول الحركة.',
      err:'ترفع حوضك مع كل عدة عشان تلف الوزن.'},
-    {n:'DB Lateral Raise', g:'كتف • جانبي', sets:3, reps:'12~15', rest:'60 ث', rs:60, alt:'Cable Lateral Raise',
+    {n:'DB Lateral Raise', g:'كتف • جانبي', mg:'الكتف الجانبي', sets:3, reps:'12~15', rest:'60 ث', rs:60, alt:'Cable Lateral Raise',
      cue:'ارفع لحد مستوى كتفك بس، والكوع أعلى شوية من رسغك.',
      err:'تتمرجل بجسمك وترفع أعلى من الكتف — كده الترابيس هي اللي شغالة.'},
-    {n:'Farmer Carry', g:'قبضة • ترابيس • كور', sets:3, reps:'30~40 متر', rest:'90 ث', rs:90, alt:'Dead Hang / Suitcase Carry',
-     cue:'امشي بخطوة عادية، جسمك مستقيم، وكتفك مش طالع لفوق ناحية ودانك.',
-     err:'تسيب كتفك ينزل لآخر مدى — خلّي كتفك مشدود.'}
+    {n:'Cable Rear Delt Fly', g:'كتف خلفي', mg:'الكتف الخلفي', sets:3, reps:'12~15', rest:'60 ث', rs:60, alt:'Reverse Pec Deck / DB Rear Delt Fly',
+     cue:'خلي كوعك مرفوع شوية وثابت، والحركة كلها من الكتف — افتح لبره لحد ما تحس الكتف الخلفي.',
+     err:'تحوّله لسحب بالضهر وتستخدم الترابيس بدل الكتف الخلفي.'}
   ]
 },
 {
   id:'d4', code:'D4', en:'GAP DAY', ar:'يوم ٤ — الحتت المنسية', tag:'كتف خلفي • ترابيس • رقبة • سمانة • ساعد • كور',
-  main:'Cable Rear Delt Fly',
-  safety:'الرقبة هنا بوزن الجسم بس، مدى صغير، وبطيء. مفيش أوزان تقيلة ومفيش لحد الفشل: الرقبة منطقة حساسة، والحركة البطيئة بمقاومة خفيفة بتديها شغل كفاية من غير ما تحمّلها. لو حسيت بتنميل أو دوخة أو ألم حاد، وقف التمرين ده.',
+  main:'Face Pull',
+  vnote:'الرقبة: ٣ مجموعات هنا + ٣ فرد بوزن الجسم في البيت — عشان كده الرقم ٦.',
+  safety:'الرقبة هنا بوزن الجسم بس، مدى صغير، وبطيء. مفيش أوزان تقيلة ومفيش لحد الفشل: الرقبة منطقة حساسة، والحركة البطيئة بمقاومة خفيفة بتديها شغل كفاية من غير ما تحمّلها. فرد الرقبة (Neck Extension) بتعمله في البيت، فمش محسوب في جدول المجاميع هنا. لو حسيت بتنميل أو دوخة أو ألم حاد، وقف التمرين ده.',
   ex:[
-    {n:'Cable Rear Delt Fly', g:'كتف خلفي', sets:3, reps:'12~15', rest:'60 ث', rs:60, alt:'Reverse Pec Deck / DB Rear Delt Fly',
-     cue:'خلي كوعك مرفوع شوية وثابت، والحركة كلها من الكتف — افتح لبره لحد ما تحس الكتف الخلفي.',
-     err:'تحوّله لسحب بالضهر وتستخدم الترابيس بدل الكتف الخلفي.'},
-    {n:'Face Pull', g:'كتف خلفي + ترابيس وسط', sets:3, reps:'15~20', rest:'60 ث', rs:60, alt:'Band Pull-Apart / Rope Face Pull عالي',
+    {n:'Face Pull', g:'كتف خلفي + ترابيس وسط', mg:'الكتف الخلفي', sets:3, reps:'15~20', rest:'60 ث', rs:60, alt:'Band Pull-Apart / Rope Face Pull عالي',
      cue:'اسحب ناحية وشك، وفي الآخر خلّي ايديك بعيد عن بعضها واثبت ثانية.',
      err:'تتني لورا وتستخدم وزن كبير، فالتمرين يبقى سحب بدراعك.'},
-    {n:'DB Shrug', g:'ترابيس', sets:3, reps:'10~12', rest:'60 ث', rs:60, alt:'Cable Shrug / Smith Shrug',
+    {n:'DB Shrug', g:'ترابيس', mg:'الترابيس', sets:3, reps:'10~12', rest:'60 ث', rs:60, alt:'Cable Shrug / Smith Shrug',
      cue:'اطلع بكتافك لفوق ناحية ودانك، واثبت ثانية في القمة، وانزل بطيء.',
      err:'تلف كتفك في دايرة أو تثني كوعك — كده بتحوّله لباي.'},
-    {n:'Neck Flexion (بوزن الجسم)', g:'رقبة', sets:3, reps:'10~12', rest:'45 ث', rs:45, alt:'بضغط اليد الخفيف',
+    {n:'Neck Flexion (بوزن الجسم)', g:'رقبة', mg:'الرقبة', sets:3, reps:'10~12', rest:'45 ث', rs:45, alt:'بضغط اليد الخفيف',
      cue:'نام على ضهرك ودماغك خارج البنش شوية، ودقنك على صدرك في حركة بطيئة جدًا (٣-٤ ثواني)، وارجع ببطء.',
      err:'تستعجل أو تجر رقبتك بإيدك لتحت — المدى صغير والسرعة بطيئة.'},
-    {n:'Neck Extension (بوزن الجسم)', g:'رقبة', sets:3, reps:'10~12', rest:'45 ث', rs:45, alt:'بضغط اليد الخفيف',
-     cue:'نام على بطنك ودماغك خارج البنش، وارفع دقنك لفوق ببطء وبمدى صغير.',
-     err:'ترفع لأقصى حد وتقفل على الرقبة — مدى صغير ووقفة في الآخر أنضف.'},
-    {n:'Standing Calf Raise', g:'سمانة', sets:3, reps:'12~15', rest:'60 ث', rs:60, alt:'Smith Calf Raise / Leg Press Calf Raise',
+    {n:'Standing Calf Raise', g:'سمانة', mg:'السمانة', sets:3, reps:'12~15', rest:'60 ث', rs:60, alt:'Smith Calf Raise / Leg Press Calf Raise',
      cue:'انزل لأقصى استطالة واثبت ثانيتين، بعدين اطلع على أطراف أصابعك واثبت ثانية.',
      err:'تنطّ بالوزن بسرعة من غير مدى كامل — نص الشغل بيروح في المرجحة.'},
-    {n:'Seated Calf Raise', g:'سمانة • سوليس', sets:3, reps:'15~20', rest:'45 ث', rs:45, alt:'Calf Raise على جهاز Leg Extension',
-     cue:'الركبة متنية ٩٠ درجة — ده اللي بيشغّل السمانة التحتانية اللي الواقف مش بيوصلها.',
-     err:'وزن كبير ومدى قصير — هنا الوزن الخفيف بالمدى الكامل أحسن بكتير.'},
-    {n:'Wrist Curl', g:'ساعد', sets:3, reps:'12~15', rest:'45 ث', rs:45, alt:'Barbell / DB Wrist Curl',
+    {n:'Wrist Curl', g:'ساعد', mg:'الساعد', sets:3, reps:'12~15', rest:'45 ث', rs:45, alt:'Barbell / DB Wrist Curl',
      cue:'ساعدك مسند على البنش والكف لبره، والحركة من الرسغ بس: نزول لآخر المدى وطلوع كامل.',
      err:'ترفع كوعك أو تحرك الساعد كله، فالرسغ ما بيشتغلش.'},
-    {n:'Reverse Wrist Curl', g:'ساعد', sets:3, reps:'15~20', rest:'45 ث', rs:45, alt:'DB Reverse Wrist Curl',
+    {n:'Reverse Wrist Curl', g:'ساعد', mg:'الساعد', sets:3, reps:'15~20', rest:'45 ث', rs:45, alt:'DB Reverse Wrist Curl',
      cue:'نفس وضع الورست كيرل بس بقبضة عكسية ووزن أخف — دي عضلات الساعد اللي فوق.',
      err:'تستخدم نفس وزن الورست كيرل العادي — الجانب ده أضعف ومحتاج وزن أقل.'},
-    {n:'Reverse Curl', g:'ساعد • براكيورادياليس', sets:3, reps:'10~12', rest:'60 ث', rs:60, alt:'Hammer Curl',
+    {n:'Reverse Curl', g:'ساعد • براكيورادياليس', mg:'الساعد', sets:3, reps:'10~12', rest:'60 ث', rs:60, alt:'Hammer Curl',
      cue:'قبضة عكسية، والكوع ثابت جنبك، وطلّع لآخر المدى ونزّل بطيء.',
      err:'تتمرجل بجسمك عشان ترفع وزن أكبر.'},
-    {n:'Hanging Knee Raise', g:'كور', sets:3, reps:'10~12', rest:'60 ث', rs:60, alt:'Lying Leg Raise / Captain Chair',
+    {n:'Farmer Carry', g:'قبضة • ترابيس • كور', mg:'الترابيس', sets:3, reps:'30~40 متر', rest:'90 ث', rs:90, alt:'Dead Hang / Suitcase Carry',
+     cue:'امشي بخطوة عادية، جسمك مستقيم، وكتفك مش طالع لفوق ناحية ودانك.',
+     err:'تسيب كتفك ينزل لآخر مدى — خلّي كتفك مشدود.'},
+    {n:'Hanging Knee Raise', g:'كور', mg:'الكور', sets:3, reps:'10~12', rest:'60 ث', rs:60, alt:'Lying Leg Raise / Captain Chair',
      cue:'اطلع بركبك لفوق، وفي الآخر لف حوضك ناحية صدرك.',
      err:'تتمايل بجسمك وتعتمد على الزخم بدل البطن.'},
-    {n:'Pallof Press', g:'كور • مقاومة الدوران', sets:3, reps:'10 لكل ناحية', rest:'45 ث', rs:45, alt:'Band Pallof / Cable Pallof',
+    {n:'Pallof Press', g:'كور • مقاومة الدوران', mg:'الكور', sets:3, reps:'10 لكل ناحية', rest:'45 ث', rs:45, alt:'Band Pallof / Cable Pallof',
      cue:'قف جنب الكابل، واضغط لقدام ببطء وقاوم إن جسمك يلف. الحوض والكتف ثابتين.',
-     err:'تلف جسمك مع الوزن — لو بتلف يبقى الوزن كبير عليك.'}
+     err:'تلف جسمك مع الوزن — لو بتلف يبقى الوزن كبير عليك.'},
+    {n:'Cable Crunch', g:'كور', mg:'الكور', sets:3, reps:'12~15', rest:'60 ث', rs:60, alt:'Machine Crunch / Weighted Crunch',
+     cue:'اتحزم على الكيبل وخلّي حوضك مشدود وثابت، ولف بطنك لتحت ناحية ركبك — الحركة من البطن مش من الدراعين.',
+     err:'تسحب بالدراعين وتثني الورك بدل ما تلف البطن — الحوض ثابت واللف من فوق.'}
   ]
 }
 ];
-const LS='gym4days-v2';
+const LS='gym4days-v3';
 const SHORT={d1:'الرجل',d2:'الضغط',d3:'السحب',d4:'الحتت'};
 const VOL={
-  d1:[['الكوادز',9,[0]],['الهامسترينج',9,[1]],['الصدر',9,[2]],['الضهر',9,[3]],['الكتف الجانبي',6,[4]],['الكور',9,[5]]],
+  d1:[['الكوادز',9,[0]],['الهامسترينج',9,[1]],['الصدر',9,[2]],['الضهر',9,[3]],['الكتف الجانبي',6,[4]],['السمانة',6,[5]]],
   d2:[['الكتف الأمامي',9,[0]],['الهامسترينج',9,[1]],['الضهر',9,[2]],['الصدر',9,[3]],['الكوادز',9,[4]],['الترايسبس',9,[5]]],
-  d3:[['الضهر',9,[0]],['الكوادز',9,[1]],['الصدر',9,[2]],['الهامسترينج',9,[3]],['الكتف الجانبي',6,[4]],['الترابيس والقبضة',6,[5]]],
-  d4:[['الكتف الخلفي',6,[0,1]],['الترابيس',6,[1,2]],['الرقبة',6,[3,4]],['السمانة',6,[5,6]],['الساعد',6,[7,8,9]],['الكور',9,[10,11]]]
+  d3:[['الضهر',9,[0]],['الكوادز',9,[1]],['الصدر',9,[2]],['الهامسترينج',9,[3]],['الكتف الجانبي',6,[4]],['الكتف الخلفي',6,[5]]],
+  d4:[['الكتف الخلفي',6,[0]],['الترابيس',6,[1,7]],['الرقبة',6,[2]],['السمانة',6,[3]],['الساعد والقبضة',9,[4,5,6]],['الكور',9,[8,9,10]]]
 };
-let S={ticks:{},start:{},day:'d1',scroll:{}};
-try{const raw=JSON.parse(localStorage.getItem(LS));if(raw&&typeof raw==='object'){S.ticks=raw.ticks||{};S.start=raw.start||{};S.day=raw.day||'d1';S.scroll=raw.scroll||{}}}catch(e){}
+let S={ticks:{},start:{},day:'d1',scroll:{},wts:{},log:[]};
+try{const raw=JSON.parse(localStorage.getItem(LS));if(raw&&typeof raw==='object'){S.ticks=raw.ticks||{};S.start=raw.start||{};S.day=raw.day||'d1';S.scroll=raw.scroll||{};S.wts=raw.wts||{};S.log=Array.isArray(raw.log)?raw.log:[]}}catch(e){}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function getT(k,n){let a=S.ticks[k];if(!Array.isArray(a))a=[];while(a.length<n)a.push(false);return a.slice(0,n)}
 function putT(k,a){S.ticks[k]=a;save()}
+function getW(nm,n){let a=S.wts[nm];if(!Array.isArray(a))a=[];return a.slice(0,n)}
+function putW(nm,i,v){let a=S.wts[nm];if(!Array.isArray(a))a=[];while(a.length<=i)a.push('');a[i]=v;S.wts[nm]=a;save()}
+function lastW(nm){const a=S.wts[nm]||[];for(let i=a.length-1;i>=0;i--)if(a[i])return a[i];return ''}
 function dTotal(d){return d.ex.reduce((s,e)=>s+e.sets,0)}
 function dDone(d){return d.ex.reduce((s,e,i)=>s+getT(d.id+'-'+i,e.sets).filter(Boolean).length,0)}
 const $=id=>document.getElementById(id);
@@ -383,7 +450,7 @@ function renderRail(){
   if(act){try{act.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
 }
 function renderBar(){
-  if(current==='info'){$('pbar').style.display='none';return}
+  if(current==='info'||current==='prog'){$('pbar').style.display='none';return}
   $('pbar').style.display=''
   const d=DAYS.find(x=>x.id===current),t=dTotal(d),dn=dDone(d);
   $('pfill').style.width=(t?dn/t*100:0)+'%';
@@ -391,7 +458,7 @@ function renderBar(){
   updateClock();
 }
 function updateClock(){
-  if(current==='info')return;
+  if(current==='info'||current==='prog')return;
   const st=S.start[current],el=$('ptime');
   el.textContent=st?fmt(Math.round((Date.now()-st)/1000)):'0:00';
 }
@@ -400,6 +467,7 @@ setInterval(updateClock,1000);
 function volHtml(d){
   const rows=VOL[d.id]||[];
   let h='<section class="vol"><h3>شغل الأسبوع</h3><div class="hint">الفاتح = إجمالي الأسبوع للعضلة (من ١٠ مجموعات). الغامق = اللي خلصته النهارده.</div>';
+  if(d.vnote)h+='<div class="hint">'+esc(d.vnote)+'</div>';
   rows.forEach((r,idx)=>{
     const wk=r[1];
     h+='<div class="vrow"><div class="m">'+esc(r[0])+'</div><div class="v">'+wk+'</div>'+
@@ -435,39 +503,58 @@ function renderDay(){
     h+='<p class="cue"><b>الأداء</b>'+esc(e.cue)+'</p>';
     h+='<p class="err"><b>الغلطة</b>'+esc(e.err)+'</p>';
     h+='<div class="sets">';
+    const hint=lastW(e.n),wv=getW(e.n,e.sets);
     for(let s=0;s<e.sets;s++){
-      h+='<button class="set'+(tk[s]?' on':'')+(!tk[s]&&s===nowIdx&&i===next?' now':'')+'" data-i="'+i+'" data-s="'+s+'" aria-pressed="'+(tk[s]?'true':'false')+'">'+
-         '<span class="sn">S'+(s+1)+'</span><span class="tgt"><bdi dir="ltr">'+esc(e.reps)+'</bdi> عدة</span><span class="tk">'+CHECK+'</span></button>';
+      h+='<div class="set'+(tk[s]?' on':'')+(!tk[s]&&s===nowIdx&&i===next?' now':'')+'" data-i="'+i+'" data-s="'+s+'">'+
+         '<span class="sn">S'+(s+1)+'</span>'+
+         '<span class="tgt"><bdi dir="ltr">'+esc(e.reps)+'</bdi><span class="u"> عدة</span></span>'+
+         '<input class="wt" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="'+esc(wv[s]||'')+'" placeholder="'+esc(hint||'—')+'" aria-label="وزن مجموعة '+(s+1)+' بالكيلو">'+
+         '<button class="tkb" aria-pressed="'+(tk[s]?'true':'false')+'" aria-label="خلصت مجموعة '+(s+1)+'"><span class="tk">'+CHECK+'</span></button>'+
+         '</div>';
     }
     h+='</div></article>';
   });
   h+='<div class="dayfoot"><div class="row2">'+
-     '<button class="btn" id="reset">مسح تيكات اليوم</button>'+
+     '<button class="btn" id="gotoprog">التقدم والانتظام</button>'+
      '<button class="btn hot" id="gotoinfo">الأرقام والمصادر</button></div>'+
-     '<p style="color:var(--dim);font-size:16px;margin-top:12px">إجمالي النهارده '+dTotal(d)+' مجموعة.</p></div>';
+     '<p style="color:var(--dim);font-size:16px;margin-top:12px">إجمالي النهارده '+dTotal(d)+' مجموعة. اكتب الوزن جنب أي مجموعة، والرقم اللي لعبته قبل كده بيظهر باهت.</p>'+
+     '<button class="btn ghost" id="reset" style="margin-top:10px">مسح تيكات اليوم</button></div>';
   app.innerHTML=h;
   app.className='wrap view';
-  app.querySelectorAll('.set').forEach(b=>{
-    b.onclick=()=>{
-      const idx=+b.dataset.i,si=+b.dataset.s,k=d.id+'-'+idx;
-      const arr=getT(k,d.ex[idx].sets);arr[si]=!arr[si];putT(k,arr);
+  app.querySelectorAll('.set').forEach(row=>{
+    const idx=+row.dataset.i,si=+row.dataset.s,k=d.id+'-'+idx,ex=d.ex[idx];
+    row.onclick=ev=>{
+      if(ev.target.closest('.wt'))return;
+      const arr=getT(k,ex.sets);arr[si]=!arr[si];putT(k,arr);
       if(!S.start[d.id]&&arr.some(Boolean)){S.start[d.id]=Date.now();save()}
-      b.classList.toggle('on',arr[si]);b.setAttribute('aria-pressed',arr[si]?'true':'false');
-      const all=getT(k,d.ex[idx].sets).every(Boolean);
-      const card=b.closest('.card');card.classList.toggle('done',all);
-      if(arr[si]){buzz(18);openRest(d.ex[idx].rs,d.ex[idx].n);document.querySelectorAll('.set.now').forEach(x=>x.classList.remove('now'))}
-      paintVol();renderRail();renderBar();
+      row.classList.toggle('on',arr[si]);
+      const tb=row.querySelector('.tkb');if(tb)tb.setAttribute('aria-pressed',arr[si]?'true':'false');
+      const all=getT(k,ex.sets).every(Boolean);
+      row.closest('.card').classList.toggle('done',all);
+      if(arr[si]){buzz(18);openRest(ex.rs,ex.n);document.querySelectorAll('.set.now').forEach(x=>x.classList.remove('now'))}
+      syncSession(d);paintVol();renderRail();renderBar();
       if(dDone(d)===dTotal(d))showDone(d);
     };
+    const inp=row.querySelector('.wt');
+    if(inp){
+      inp.addEventListener('click',ev=>ev.stopPropagation());
+      inp.addEventListener('input',()=>{
+        const v=inp.value.replace(/[^\d]/g,'').slice(0,4);
+        if(v!==inp.value)inp.value=v;
+        putW(ex.n,si,v);syncSession(d);
+      });
+    }
   });
   const rb=$('reset');
   if(rb)rb.onclick=()=>{
-    if(!confirm('تمسح تيكات اليوم ده كله؟'))return;
+    if(!confirm('تمسح تيكات اليوم ده كله؟ الأوزان اللي كتبتها بتفضل محفوظة.'))return;
     d.ex.forEach((e,i)=>delete S.ticks[d.id+'-'+i]);
-    delete S.start[d.id];save();renderAll();toast('اتمسحت');
+    delete S.start[d.id];save();syncSession(d);renderAll();toast('اتمسحت');
   };
   const gi=$('gotoinfo');
   if(gi)gi.onclick=()=>{location.hash='info'};
+  const gp=$('gotoprog');
+  if(gp)gp.onclick=()=>{location.hash='prog'};
   paintVol();
 }
 function showDone(d){
@@ -486,21 +573,21 @@ function showDone(d){
 }
 $('doneov').onclick=()=>$('doneov').classList.remove('show');
 const WEEK=[
- ['الكوادز','9','سكوات، ليج برس، هاك سكوات','في المدى','ok'],
- ['الهامسترينج','9','ليج كيرل، RDL، لاينج كيرل','في المدى','ok'],
- ['الصدر','9','بنش، انكلاين، انكلاين','في المدى','ok'],
+ ['الكوادز','9','ليج إكستنشن + سكوات في يومين','في المدى','ok'],
+ ['الهامسترينج','9','سيتد كيرل، RDL، لاينج كيرل','في المدى','ok'],
+ ['الصدر','9','بنش، انكلاين دمبل، انكلاين','في المدى','ok'],
  ['الضهر','9','رو، تي-بار، بول-أب','في المدى','ok'],
- ['الجلوت','9','من السكوات والـRDL والليج برس','مساعد','est'],
+ ['الجلوت','9','مساعد من السكوات والـRDL','مساعد','est'],
  ['الكتف الجانبي','6','لاتيرال رايز في يومين','في المدى','ok'],
- ['الكتف الخلفي','6','فلاي، فيس بول','في المدى','ok'],
+ ['الكتف الخلفي','6','كيبل راير دلت (يوم ٣) + فيس بول (يوم ٤)','في المدى','ok'],
  ['الكتف الأمامي','3+6','OHP + مساعد من الضغطات','مساعد','est'],
- ['الترابيس','6','شراجز، فيس بول','في المدى','ok'],
+ ['الترابيس','6','شراجز + فارمر كاري','في المدى','ok'],
  ['البايسبس','3+9','ريفيرس كيرل + مساعد من السحب','مساعد','est'],
  ['الترايسبس','3+6','بوش داون + مساعد من الضغطات','مساعد','est'],
- ['الكور','9','كني رايز، بالوف','في المدى','ok'],
- ['السمانة','6','واقف، قاعد','في المدى','ok'],
- ['الساعد والقبضة','6+3','ورست، ريفيرس ورست، كاري','في المدى','ok'],
- ['الرقبة','6','ثني وفرد بوزن الجسم','في المدى','ok']
+ ['الكور','9','كني رايز، بالوف، كيبل كرانش — يوم ٤ بس','في المدى','ok'],
+ ['السمانة','6','واقف على رجل واحدة (يوم ١) + واقف (يوم ٤)','في المدى','ok'],
+ ['الساعد والقبضة','9','ورست، ريفيرس ورست، ريفيرس كيرل','في المدى','ok'],
+ ['الرقبة','3+3','ثني بوزن الجسم هنا + فرد بوزن الجسم في البيت','مساعد','est']
 ];
 function renderInfo(){
   hero.innerHTML='<header class="hero plain"><div class="htxt"><div class="eyebrow">THE NUMBERS</div><h1>الأرقام والمصادر</h1>'+
@@ -515,11 +602,12 @@ function renderInfo(){
      '<p>البرنامج ده مبني على <b>٦ لـ ٩ مجموعات</b> للعضلة في الأسبوع، جوّه نطاق ٥–١٠. وده المدى الاقتصادي مش السقف: لو حبيت تزود بعدين، نفس الورقة بتوريك إن كل خطوة زيادة بتكلف شغل أكتر مقابل نتيجة أقل.</p></div>';
   h+='<div class="ib"><h3>الجدول الأسبوعي</h3><p style="color:var(--mut)">كل الأرقام دي مجموعات شغل — التسخين مش محسوب.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>العضلة</th><th>الأسبوع</th><th>المدى</th></tr></thead><tbody>';
   WEEK.forEach(r=>{h+='<tr><td>'+esc(r[0])+'<span class="where">'+esc(r[2])+'</span></td><td class="n">'+esc(r[1])+'</td><td class="'+(r[4]==='ok'?'ok':'est')+'">'+esc(r[3])+'</td></tr>'});
-  h+='</tbody></table></div><p style="color:var(--mut);font-size:16px;margin-top:10px"><b style="color:#ffb08f">تقديري:</b> الصفوف اللي فيها «مساعد» العضلة بتشتغل مع تمرين تاني مش لوحدها، فمفيش رقم مباشر يتقاس. والسمانة والساعد والرقبة مش داخلة في جداول الورقة (الأبحاث اتعملت على العضلات الكبيرة) — حطيناها على ٦ مجموعات كأقل شغل معقول، وده تقديري مش رقم موثّق.</p></div>';
+  h+='</tbody></table></div><p style="color:var(--mut);font-size:16px;margin-top:10px"><b style="color:#ffb08f">تقديري:</b> الصفوف اللي فيها «مساعد» العضلة بتشتغل مع تمرين تاني مش لوحدها، فمفيش رقم مباشر يتقاس. والسمانة والساعد والرقبة مش داخلة في جداول الورقة (الأبحاث اتعملت على العضلات الكبيرة) — حطيناها على ٦ مجموعات كأقل شغل معقول، وده تقديري مش رقم موثّق. الرقبة: ٣ مجموعات ثني بوزن الجسم هنا، و٣ فرد بوزن الجسم بتعمله في البيت — الـ٣ بتاعة البيت دي تقديري.</p></div>';
   h+='<div class="ib"><h3>٣ مجموعات لكل تمرين — ليه</h3><p>في دراسة على متدربين (Schoenfeld وآخرين ٢٠١٩) قارنوا مجموعة واحدة مقابل ٣ مقابل ٥ لكل تمرين: التلاتة كانت أحسن من الواحدة بوضوح، والخمسة ما زادتش عن التلاتة فرق معتبر. فالتلاتة بتاخد أكبر قدر من النتيجة بأقل تكلفة وقت. التمرين الأساسي في كل يوم ممكن تلعبه أثقل وبعدات أقل (٥-٨).</p></div>';
   h+='<div class="ib"><h3>الشدة هي اللي بتشيل الشغل</h3><p>بمجاميع قليلة كده، المجموعة لازم تكون صعبة فعلاً. آخر ٢-٣ عدات في كل مجموعة لازم تحس إنك مش هتقدر تعمل غير واحدة أو اتنين كمان. لو آخر مجموعة طلعت سهلة، يبقى الوزن خفيف والعدد اللي في الجدول مش بيحصل لوحده. الرقم في خانة العدات أقل أهمية من إن آخر كام عدة يبقوا صعبين.</p></div>';
   h+='<div class="ib"><h3>زوّد إمتى وبكام</h3><p>أول ما تعرف تعمل أعلى عدد عدات في المدى في كل المجاميع، زوّد الوزن المرة الجاية — أصغر زيادة موجودة في الجيم (٢.٥ كجم على البار، أو درجة على الجهاز). لو مش قادر تكمل أقل عدد عدات، نقّل الوزن شوية. الزيادة مرة كل أسبوع أو أسبوعين في نفس التمرين كفاية.</p></div>';
-  h+='<div class="ib"><h3>إزاي تستخدم الصفحة</h3><ul><li>دوس على أي مجموعة بعد ما تخلصها — بتتحول للأحمر، والعداد فوق بيتحدث.</li><li>أول ما تدوس، بيبدأ عدّاد راحة دائري بالوقت المكتوب في التمرين. تقدر تزوّده ٣٠ ثانية أو تتخطاه.</li><li>التيكات والعدّاد وتوقيت الجلسة بيتحفظوا على المتصفح ده لوحدهم.</li><li>«مسح تيكات اليوم» في آخر كل يوم لو عايز تبدأ من الأول.</li></ul></div>';
+  h+='<div class="ib"><h3>إزاي تستخدم الصفحة</h3><ul><li>دوس على أي مجموعة بعد ما تخلصها — بتتحول للأحمر، والعداد فوق بيتحدث.</li><li>جنب كل مجموعة خانة صغيرة للوزن: اكتب الرقم بس (كيلو، من غير علامة عشرية). الرقم اللي لعبته قبل كده في نفس التمرين بيظهر باهت جوه الخانة كتلميح.</li><li>أول ما تدوس، بيبدأ عدّاد راحة دائري بالوقت المكتوب في التمرين. تقدر تزوّده ٣٠ ثانية أو تتخطاه.</li><li>التيكات والأوزان والعدّاد وتوقيت الجلسة بيتحفظوا على المتصفح ده لوحدهم.</li><li>«التقدم والانتظام» في آخر كل يوم: أرقام الأسبوع ده مقابل اللي فات، وشبكة أيام بتوريك انتظمت قد إيه.</li><li>«مسح تيكات اليوم» في آخر كل يوم لو عايز تبدأ من الأول — الأوزان اللي كتبتها بتفضل.</li></ul></div>';
+  h+='<div class="inst"><h3>حطّه على شاشة الموبايل</h3><p>بيشتغل من غير نت: الصفحة والأرقام بتتحفظ على الجهاز نفسه، فبيفتح في الجيم حتى لو الشبكة مقطوعة.</p><button class="btn hot" data-install hidden style="margin-top:10px">ثبّت التطبيق على الشاشة</button><div class="ios" data-ios hidden>على الآيفون (Safari): دوس زر المشاركة <b>↗</b> تحت، وانزل واختار <b>«إضافة إلى الشاشة الرئيسية»</b>، وبعدها دوس «إضافة».</div></div>';
   h+='<div class="ib"><h3>ترتيب الأسبوع</h3><p>يوم ١ ← يوم ٢ ← راحة ← يوم ٣ ← يوم ٤ ← راحة ← راحة. التكرار مش فارق في الضخامة لو المجاميع متساوية، فلو ظروفك اتغيرت مش مشكلة تبدّل الأيام — المهم تلعب الأربعة في الأسبوع.</p></div>';
   h+='<div class="ib"><h3>حدود الصفحة</h3><p>دي صفحة متابعة للتمرين، مش برنامج علاجي ولا وعد بنتيجة، ومفيش فيها كلام عن مكملات أو أدوية. لو عندك إصابة أو حالة صحية، اسأل حد مختص قبل ما تبدأ.</p></div>';
   h+='<div class="ib src"><h3>المصادر</h3><ul>'+
@@ -532,20 +620,245 @@ function renderInfo(){
   app.innerHTML=h;
   app.className='wrap view';
 }
-function renderAll(){renderRail();renderBar();if(current==='info')renderInfo();else renderDay()}
+function renderAll(){renderRail();renderBar();if(current==='info')renderInfo();else if(current==='prog')renderProg();else renderDay();syncInstall()}
 function go(id){
   if(booted)S.scroll[current]=window.scrollY;
-  current=id;S.day=id;save();renderAll();window.scrollTo(0,0);
+  current=id;if(DAYS.some(d=>d.id===id))S.day=id;save();renderAll();window.scrollTo(0,0);
 }
 let booted=false;
 window.addEventListener('hashchange',()=>{
   const h=(location.hash||'').slice(1);
-  const id=(h==='info'||DAYS.some(d=>d.id===h))?h:'d1';
+  const id=(h==='info'||h==='prog'||DAYS.some(d=>d.id===h))?h:'d1';
   if(id!==current)go(id);else renderAll();
 });
+/* ===== sessions, progress, consistency ===== */
+function ymd(ts){const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayKey(ts){const d=new Date(ts);d.setHours(0,0,0,0);return d.getTime()}
+function addDays(ts,n){const d=new Date(ts);d.setDate(d.getDate()+n);d.setHours(0,0,0,0);return d.getTime()}
+function mondayOf(ts){const d=new Date(dayKey(ts));const w=(d.getDay()+6)%7;return addDays(d.getTime(),-w)}
+
+function syncSession(d){
+  if(!Array.isArray(S.log))S.log=[];
+  const key=d.id+'|'+ymd(Date.now());
+  const ex=d.ex.map((e,i)=>{
+    const tk=getT(d.id+'-'+i,e.sets);
+    const ws=getW(e.n,e.sets).map(v=>v===''?null:+v);
+    let load=0;tk.forEach((t,j)=>{if(t&&ws[j])load+=ws[j]});
+    return {n:e.n,mg:e.mg||'',ws:ws,tk:tk,load:load};
+  });
+  let sets=0,load=0;
+  ex.forEach(x=>{sets+=x.tk.filter(Boolean).length;load+=x.load});
+  S.log=S.log.filter(x=>x.k!==key);
+  if(sets>0){
+    S.log.push({k:key,d:d.id,t:Date.now(),sets:sets,load:load,done:sets===dTotal(d),ex:ex});
+    S.log.sort((a,b)=>a.t-b.t);
+  }
+  save();
+}
+function weekStats(start){
+  const end=addDays(start,7);
+  const st={sessions:0,sets:0,load:0,lift:{},muscle:{},days:{}};
+  (S.log||[]).forEach(r=>{
+    if(r.t<start||r.t>=end)return;
+    st.sessions++;st.sets+=r.sets;st.load+=r.load;st.days[ymd(r.t)]=1;
+    (r.ex||[]).forEach(x=>{
+      if(x.mg)st.muscle[x.mg]=(st.muscle[x.mg]||0)+x.tk.filter(Boolean).length;
+      let best=null;
+      x.tk.forEach((t,j)=>{if(t&&x.ws[j]&&(best===null||x.ws[j]>best))best=x.ws[j]});
+      if(best!==null)st.lift[x.n]=Math.max(st.lift[x.n]||0,best);
+    });
+  });
+  return st;
+}
+function dayScores(){
+  const o={};
+  (S.log||[]).forEach(r=>{
+    const d=DAYS.find(x=>x.id===r.d);if(!d)return;
+    const k=ymd(r.t),cur=o[k]||{done:0,total:0};
+    cur.done+=r.sets;cur.total+=dTotal(d);o[k]=cur;
+  });
+  const lv={};
+  Object.keys(o).forEach(k=>{const c=o[k],f=c.total?c.done/c.total:0;lv[k]=f>=1?2:(f>0?1:0)});
+  return lv;
+}
+function consistency(){
+  const lv=dayScores();
+  const days=Object.keys(lv).filter(k=>lv[k]>0).sort();
+  let best=0,run=0,prev=null;
+  days.forEach(k=>{
+    const t=dayKey(new Date(k+'T12:00:00').getTime());
+    if(prev!==null&&Math.round((t-prev)/864e5)===1)run++;else run=1;
+    prev=t;if(run>best)best=run;
+  });
+  let cur=0,d=dayKey(Date.now());
+  if(!(lv[ymd(d)]>0))d=addDays(d,-1);
+  while(lv[ymd(d)]>0){cur++;d=addDays(d,-1)}
+  let last30=0,t0=addDays(dayKey(Date.now()),-29);
+  for(let i=0;i<30;i++){if(lv[ymd(addDays(t0,i))]>0)last30++}
+  return {best:best,cur:cur,last30:last30,total:days.length};
+}
+function heatHtml(){
+  const lv=dayScores(),today=dayKey(Date.now());
+  const first=mondayOf(addDays(today,-25*7));
+  let cols='';
+  for(let w=0;w<26;w++){
+    let col='';
+    for(let dd=0;dd<7;dd++){
+      const ts=addDays(first,w*7+dd);
+      if(ts>today){col+='<span class="hcell off"></span>';continue}
+      const l=lv[ymd(ts)]||0;
+      col+='<span class="hcell'+(l===2?' lv2':(l===1?' lv1':''))+(ts===today?' today':'')+'"></span>';
+    }
+    cols+='<div class="hcol">'+col+'</div>';
+  }
+  return '<div class="heatwrap" id="heatwrap"><div class="heat">'+cols+'</div></div>';
+}
+function nf(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function spark(vals){
+  const w=64,h=22,pad=3;
+  const idx=[];vals.forEach((v,i)=>{if(v!==null&&v!==undefined)idx.push(i)});
+  if(idx.length<2)return '<svg class="spk" viewBox="0 0 64 22" aria-hidden="true"></svg>';
+  const nums=idx.map(i=>vals[i]),mn=Math.min.apply(null,nums),mx=Math.max.apply(null,nums),rng=(mx-mn)||1;
+  const step=(w-pad*2)/(vals.length-1);
+  const pts=idx.map(i=>{
+    const x=pad+i*step,y=h-pad-((vals[i]-mn)/rng)*(h-pad*2);
+    return x.toFixed(1)+','+y.toFixed(1);
+  });
+  const last=pts[pts.length-1].split(',');
+  return '<svg class="spk" viewBox="0 0 64 22" aria-hidden="true">'+
+    '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#f0912f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<circle cx="'+last[0]+'" cy="'+last[1]+'" r="2.6" fill="#ffc46b"/></svg>';
+}
+function deltaHtml(cur,prev,unit,firstWord){
+  if(cur===null&&prev===null)return '<span class="dl none">—</span>';
+  if(cur===null)return '<span class="dl none">مش متسجل الأسبوع ده</span>';
+  if(prev===null)return '<span class="dl none">'+(firstWord||'أول رقم')+'</span>';
+  const d=cur-prev;
+  if(d===0)return '<span class="dl flat">زي الأسبوع اللي فات</span>';
+  const up=d>0,pct=prev?Math.abs(Math.round(d/prev*100)):null;
+  return '<span class="dl '+(up?'up':'down')+'">'+(up?'▲':'▼')+' '+nf(Math.abs(d))+(unit||'')+(pct!==null?' ('+pct+'%)':'')+'</span>';
+}
+function countUp(el,to){
+  const rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm||to<=0){el.textContent=nf(to);return}
+  const t0=performance.now(),dur=700;
+  function step(t){
+    const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+    el.textContent=nf(to*e);
+    if(k<1)requestAnimationFrame(step);else el.textContent=nf(to);
+  }
+  requestAnimationFrame(step);
+}
+function renderProg(){
+  hero.innerHTML='<header class="hero plain"><div class="htxt"><div class="eyebrow">PROGRESS</div><h1>التقدم والانتظام</h1>'+
+    '<div class="sub">كل حاجة هنا من اللي انت سجلته: الأوزان اللي كتبتها والتيكات اللي علمتها.</div></div></header>';
+  const log=(S.log||[]).slice().sort((a,b)=>a.t-b.t);
+  const thisMon=mondayOf(Date.now()),lastMon=addDays(thisMon,-7);
+  const T=weekStats(thisMon),L=weekStats(lastMon);
+  let h='';
+  if(!log.length){
+    h+='<div class="empty"><b>مفيش جلسات متسجلة لسه.</b><br>أول ما تعلّم مجموعات في أي يوم، الأرقام هنا هتبدأ تتحرك. الوزن اللي تكتبه جنب المجموعة هو اللي بيتحسب.</div>';
+    h+='<div class="dayfoot" style="margin-top:16px"><div class="row2"><button class="btn" id="progback">رجوع لليوم</button><button class="btn hot" id="proginfo">الأرقام والمصادر</button></div></div>';
+    app.innerHTML=h;app.className='wrap view';
+    wireProg();return;
+  }
+  /* headline */
+  let sub;
+  if(T.sessions===0&&L.sessions===0)sub='<span class="dl none">مفيش جلسات في الأسبوعين — ابدأ واحدة وارجع هنا</span>';
+  else if(T.sessions===0)sub='<span class="dl none">لسه مفيش جلسة الأسبوع ده. الأسبوع اللي فات كان '+nf(L.load)+' كجم.</span>';
+  else if(L.sessions===0)sub='<span class="dl none">الأسبوع اللي فات مكنش فيه تمرين — دي أول مقارنة، من غير أرقام قديمة.</span>';
+  else{
+    const d=T.load-L.load,pct=L.load?Math.abs(Math.round(d/L.load*100)):null;
+    sub=d===0?'<span class="dl flat">زي الأسبوع اللي فات بالظبط</span>':
+        '<span class="dl '+(d>0?'up':'down')+'">'+(d>0?'▲':'▼')+' '+nf(Math.abs(d))+' كجم'+(pct!==null?' ('+pct+'%)':'')+' عن الأسبوع اللي فات</span>';
+  }
+  h+='<div class="bigcard"><div class="k">مجموع الأوزان الأسبوع ده</div>'+
+     '<div class="bigrow"><span class="big"><span id="bignum">0</span><span class="unit"> كجم</span></span></div>'+
+     '<div class="dlrow" style="margin-top:6px">'+sub+'</div>'+
+     '<div class="hint" style="font-size:15px;color:var(--dim);margin-top:8px">مجموع الوزن اللي كتبته في كل مجموعة مكتملة — مش الوزن × العدات.</div></div>';
+  /* tiles */
+  h+='<div class="tiles">'+
+     '<div class="tile"><div class="k">مجاميع مكتملة</div><div class="v">'+nf(T.sets)+'</div>'+(L.sessions===0?'<span class="dl none">مفيش أسبوع فات</span>':deltaHtml(T.sets,L.sets,''))+'</div>'+
+     '<div class="tile"><div class="k">جلسات</div><div class="v">'+nf(T.sessions)+'</div>'+(L.sessions===0?'<span class="dl none">مفيش أسبوع فات</span>':deltaHtml(T.sessions,L.sessions,''))+'</div>'+
+     '</div>';
+  /* heatmap */
+  const c=consistency();
+  h+='<div class="ib heatcard"><div class="heathead"><h3>الانتظام</h3><span>آخر ٢٦ أسبوع</span></div>'+
+     heatHtml()+
+     '<div class="hlegend"><span class="hcell"></span> مفيش <span class="hcell lv1" style="margin-inline-start:8px"></span> جزء من اليوم <span class="hcell lv2" style="margin-inline-start:8px"></span> خلصت اليوم</div>'+
+     '<div class="hnums">'+
+       '<div class="hnum"><b>'+c.last30+'</b><span>يوم تمرين في آخر ٣٠</span></div>'+
+       '<div class="hnum"><b>'+c.cur+'</b><span>ستريك حالي (يوم)</span></div>'+
+       '<div class="hnum"><b>'+c.best+'</b><span>أحسن ستريك</span></div>'+
+     '</div>'+
+     '<div class="hint" style="font-size:15px;color:var(--dim);margin-top:10px">المربع الفاضي معناه مفيش تمرين مسجل — الأيام اللي قبل ما تبدأ مش محسوبة غياب.</div></div>';
+  /* main lifts */
+  const MAINS=[];DAYS.forEach(d=>d.ex.forEach(e=>{if(e.k&&MAINS.indexOf(e.n)<0)MAINS.push(e.n)}));
+  const weeks=[];for(let i=5;i>=0;i--)weeks.push(weekStats(addDays(thisMon,-7*i)));
+  h+='<div class="ib"><h3>أفضل وزن لكل تمرين أساسي</h3><div class="hint" style="font-size:15px;color:var(--dim);margin-bottom:4px">الرقم = أتقل وزن كتبته على مجموعة علمتها الأسبوع ده.</div>';
+  MAINS.forEach(nm=>{
+    const vals=weeks.map(w=>w.lift[nm]!==undefined?w.lift[nm]:null);
+    const cur=vals[vals.length-1],prev=vals[vals.length-2];
+    h+='<div class="lrow"><div class="ln">'+esc(nm)+'</div><div class="lb">'+(cur!==null?nf(cur)+'<small>كجم</small>':'<small style="color:var(--dim)">—</small>')+'</div>'+
+       spark(vals)+deltaHtml(cur,prev,' كجم','أول رقم للأسبوع ده')+'</div>';
+  });
+  h+='</div>';
+  /* muscles */
+  const keys=[];Object.keys(T.muscle).concat(Object.keys(L.muscle)).forEach(k=>{if(keys.indexOf(k)<0)keys.push(k)});
+  keys.sort((a,b)=>((T.muscle[b]||0)+(L.muscle[b]||0))-((T.muscle[a]||0)+(L.muscle[a]||0)));
+  if(keys.length){
+    const mx=Math.max(10,Math.max.apply(null,keys.map(k=>Math.max(T.muscle[k]||0,L.muscle[k]||0))));
+    h+='<div class="ib"><h3>مجاميع لكل عضلة</h3><div class="hint" style="font-size:15px;color:var(--dim)">الفاتح = الأسبوع اللي فات، الغامق = الأسبوع ده.</div>';
+    keys.forEach(k=>{
+      const a=T.muscle[k]||0,b=L.muscle[k]||0;
+      const dl=b===0?'<span class="dl none" style="font-size:14px;font-weight:400"> جديد</span>'
+        :(a===b?'<span class="dl flat" style="font-size:14px"> زي الفات</span>'
+        :'<span class="dl '+(a>b?'up':'down')+'" style="font-size:14px"> '+(a>b?'▲':'▼')+' '+Math.abs(a-b)+'</span>');
+      h+='<div class="mrow"><div class="m">'+esc(k)+dl+'</div><div class="mv">'+(a||'—')+'</div>'+
+         '<div class="mb"><i style="width:'+Math.min(100,b/mx*100)+'%"></i><b style="width:'+Math.min(100,a/mx*100)+'%"></b></div></div>';
+    });
+    h+='</div>';
+  }
+  h+='<div class="inst"><h3>على شاشة الموبايل</h3><p>لو ثبّتته، الأرقام دي بتفضل معاك من غير نت.</p>'+
+     '<button class="btn hot" data-install hidden style="margin-top:10px">ثبّت التطبيق على الشاشة</button>'+
+     '<div class="ios" data-ios hidden>على الآيفون (Safari): زر المشاركة <b>↗</b> تحت، وبعدين <b>«إضافة إلى الشاشة الرئيسية»</b>.</div></div>';
+  h+='<div class="dayfoot"><div class="row2"><button class="btn" id="progback">رجوع لليوم</button><button class="btn hot" id="proginfo">الأرقام والمصادر</button></div></div>';
+  app.innerHTML=h;app.className='wrap view';
+  wireProg();
+  const bn=$('bignum');if(bn)countUp(bn,T.load);
+  const hw=$('heatwrap');if(hw)hw.scrollLeft=hw.scrollWidth;
+  syncInstall();
+}
+function wireProg(){
+  const pb=$('progback');if(pb)pb.onclick=()=>{location.hash='d1'};
+  const pi=$('proginfo');if(pi)pi.onclick=()=>{location.hash='info'};
+}
+
+/* ===== install / PWA ===== */
+const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IS_STANDALONE=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+let IP=null;
+function syncInstall(){
+  document.querySelectorAll('[data-install]').forEach(b=>{b.hidden=!IP});
+  document.querySelectorAll('[data-ios]').forEach(b=>{b.hidden=!(IS_IOS&&!IS_STANDALONE)});
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;syncInstall()});
+window.addEventListener('appinstalled',()=>{IP=null;syncInstall();toast('اتثبت على الشاشة')});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-install]');
+  if(!b||!IP)return;
+  IP.prompt();
+  const p=IP;
+  IP=null;syncInstall();
+  if(p.userChoice&&p.userChoice.then)p.userChoice.then(()=>syncInstall()).catch(()=>{});
+});
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+}
+syncInstall();
 (function init(){
   const h=(location.hash||'').slice(1);
-  current=(h==='info'||DAYS.some(d=>d.id===h))?h:(S.day||'d1');
+  current=(h==='info'||h==='prog'||DAYS.some(d=>d.id===h))?h:(S.day||'d1');
   S.day=current;save();
   renderAll();
   const y=S.scroll[current]||0;
