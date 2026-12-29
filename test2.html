@@ -398,8 +398,8 @@ const VOL={
   d3:[['الضهر',9,[0]],['الكوادز',9,[1]],['الصدر',9,[2]],['الهامسترينج',9,[3]],['الكتف الجانبي',6,[4]],['الكتف الخلفي',6,[5]]],
   d4:[['الكتف الخلفي',6,[0]],['الترابيس',6,[1,7]],['الرقبة',6,[2]],['السمانة',6,[3]],['الساعد والقبضة',9,[4,5,6]],['الكور',9,[8,9,10]]]
 };
-let S={ticks:{},start:{},day:'d1',scroll:{},wts:{}};
-try{const raw=JSON.parse(localStorage.getItem(LS));if(raw&&typeof raw==='object'){S.ticks=raw.ticks||{};S.start=raw.start||{};S.day=raw.day||'d1';S.scroll=raw.scroll||{};S.wts=raw.wts||{}}}catch(e){}
+let S={ticks:{},start:{},day:'d1',scroll:{},wts:{},log:[]};
+try{const raw=JSON.parse(localStorage.getItem(LS));if(raw&&typeof raw==='object'){S.ticks=raw.ticks||{};S.start=raw.start||{};S.day=raw.day||'d1';S.scroll=raw.scroll||{};S.wts=raw.wts||{};S.log=Array.isArray(raw.log)?raw.log:[]}}catch(e){}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function getT(k,n){let a=S.ticks[k];if(!Array.isArray(a))a=[];while(a.length<n)a.push(false);return a.slice(0,n)}
 function putT(k,a){S.ticks[k]=a;save()}
