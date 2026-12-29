@@ -377,7 +377,6 @@ function renderRail(){
        '<span class="code">'+d.code+'</span><span class="lab">'+esc(SHORT[d.id]||d.ar)+'</span>'+
        '<span class="pp">'+(full?'DONE':dn+'/'+t)+'</span></button>';
   });
-  h+='<button class="pill" aria-current="'+(current==='info'?'true':'false')+'" data-go="info"><span class="code">INFO</span><span class="lab">الأرقام</span><span class="pp">TABLE</span></button>';
   rail.innerHTML=h;
   rail.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go!==current)location.hash=b.dataset.go});
   const act=rail.querySelector('[aria-current="true"]');
