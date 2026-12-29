@@ -1,5 +1,5 @@
 /* GYM // 4 DAYS — offline shell. Bump V on every deploy. */
-const V='gym4days-v3';
+const V='gym4days-v4';
 const SHELL=['./','./index.html','./hero.webp','./hero.jpg','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./manifest.webmanifest'];
 
 self.addEventListener('install',e=>{
