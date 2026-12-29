@@ -449,7 +449,7 @@ function renderRail(){
   if(act){try{act.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
 }
 function renderBar(){
-  if(current==='info'){$('pbar').style.display='none';return}
+  if(current==='info'||current==='prog'){$('pbar').style.display='none';return}
   $('pbar').style.display=''
   const d=DAYS.find(x=>x.id===current),t=dTotal(d),dn=dDone(d);
   $('pfill').style.width=(t?dn/t*100:0)+'%';
@@ -457,7 +457,7 @@ function renderBar(){
   updateClock();
 }
 function updateClock(){
-  if(current==='info')return;
+  if(current==='info'||current==='prog')return;
   const st=S.start[current],el=$('ptime');
   el.textContent=st?fmt(Math.round((Date.now()-st)/1000)):'0:00';
 }
@@ -622,7 +622,7 @@ function renderInfo(){
 function renderAll(){renderRail();renderBar();if(current==='info')renderInfo();else if(current==='prog')renderProg();else renderDay();syncInstall()}
 function go(id){
   if(booted)S.scroll[current]=window.scrollY;
-  current=id;S.day=id;save();renderAll();window.scrollTo(0,0);
+  current=id;if(DAYS.some(d=>d.id===id))S.day=id;save();renderAll();window.scrollTo(0,0);
 }
 let booted=false;
 window.addEventListener('hashchange',()=>{
